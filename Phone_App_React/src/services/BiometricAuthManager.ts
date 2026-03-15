@@ -1,4 +1,5 @@
 import * as LocalAuthentication from 'expo-local-authentication';
+import { Platform } from 'react-native';
 
 class BiometricAuthManager {
     isUnlocked: boolean = false;
@@ -7,6 +8,10 @@ class BiometricAuthManager {
     biometricName: string = 'Passcode';
 
     async init() {
+        if (Platform.OS === 'web') {
+            this.biometricName = 'Browser Passcode';
+            return;
+        }
         await this.checkBiometricType();
     }
 
@@ -45,6 +50,11 @@ class BiometricAuthManager {
     }
 
     private async authenticate(reason: string): Promise<boolean> {
+        if (Platform.OS === 'web') {
+            this.errorMessage = null;
+            return true;
+        }
+
         try {
             const result = await LocalAuthentication.authenticateAsync({
                 promptMessage: reason,

@@ -33,7 +33,7 @@ struct WatchChatView: View {
                 Button {
                     WKExtension.shared().visibleInterfaceController?.presentTextInputController(
                         withSuggestions: nil,
-                        allowedInputMode: .plain
+                        allowedInputMode: .allowEmoji
                     ) { results in
                         if let results = results as? [String], let text = results.first, !text.isEmpty {
                             Task { @MainActor in
